@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وصفات ذكية</title>
+    <style>
+        /* إعدادات عامة للصفحة */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            animation: fadeIn 1s ease;
+            position: relative;
+        }
+
+        /* تأثير الظهور التدريجي */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* خلفية الصفحة */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('m4.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 1;
+            z-index: -1;
+        }
+
+        /* تصميم الهيدر */
+        header {
+            background-color: rgba(76, 175, 80, 0.7);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        /* روابط التنقل */
+        nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        /* تأثير التحويم على الروابط */
+        nav a:hover {
+            color: #ffeb3b;
+        }
+
+        /* القسم التعريفي */
+        .intro {
+            padding: 40px 20px;
+            text-align: center;
+            background-color: rgba(233, 245, 233, 0.7);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin: 20px auto;
+            max-width: 600px;
+        }
+
+        /* حقل البحث */
+        #recipe-search {
+            padding: 10px;
+            width: 80%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        /* تصميم قسم الوصفات */
+        .recipes {
+            padding: 20px;
+        }
+
+        #recipe-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin: 20px;
+        }
+
+        /* تصميم بطاقة الوصفة */
+        .recipe-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            width: 300px;
+            margin: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* زر البحث */
+        .search-button {
+            margin-top: 15px;
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #4CAF50, #81C784);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+        }
+
+        /* تأثير التحويم على زر البحث */
+        .search-button:hover {
+            background: linear-gradient(45deg, #81C784, #4CAF50);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* عنوان الوصفة */
+        .recipe-card h3 {
+            margin-top: 0;
+            font-size: 1.5em;
+            color: #4CAF50;
+        }
+
+        /* تصميم الفوتر */
+        footer {
+            background-color: rgba(51, 51, 51, 0.7);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* زر تسجيل الخروج */
+        #logoutBtn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            border: 2px solid black;
+        }
+
+        #logoutBtn:hover {
+            background-color: red;
+        }
+
+        /* رسالة الخطأ */
+        #error-message {
+            color: red;
+            display: none;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background" height="100%"></div>
+
+    <header>
+        <h1>وصفات الطعام الذكي</h1>
+        <nav>
+            <a href="الرئيسية.html">الرئيسية</a>
+            <a href="وصفات%20ذكية.html">وصفات ذكية</a>
+        </nav>
+        <button id="logoutBtn" onclick="logout()">تسجيل خروج</button>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>أدخل المكونات المتوفرة لديك</h2>
+            <input type="text" id="recipe-search" placeholder="أدخل المكونات المتوفرة هنا..."
+                onkeydown="checkEnter(event)">
+            <p id="error-message">يرجى إدخال مكونات للبحث.</p>
+            <button class="search-button" onclick="filterRecipes()">بحث</button>
+            <p>افصل بين المكونات بفاصلة (،)</p>
+        </section>
+
+        <section class="recipes">
+            <div id="recipe-list" style="display: none;"></div>
+        </section>
+    </main>
+
+    <script>
+    // يتم تشغيل الكود عند تحميل الصفحة
+        window.onload = function () {
+            // التحقق من حالة تسجيل الدخول من خلال localStorage
+            let isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+            if (!isLoggedIn) {
+                // إذا لم يكن المستخدم مسجل الدخول، تظهر رسالة تنبيه وتتم إعادة التوجيه إلى صفحة تسجيل الدخول
+                alert("يرجى تسجيل الدخول للوصول إلى الوصفات الذكية.");
+                window.location.href = "loginBtn.html";
+            } else {
+                // إذا كان المستخدم مسجل الدخول، يتم عرض زر تسجيل الخروج
+                document.getElementById('logoutBtn').style.display = 'block';
+            }
+        };
+
+        // وظيفة تسجيل الخروج
+        function logout() {
+            // تغيير حالة تسجيل الدخول إلى false وإعادة التوجيه إلى صفحة تسجيل الدخول
+            localStorage.setItem("isLoggedIn", "false");
+            window.location.href = "loginBtn.html";
+        }
+
+        // مفتاح API لاستخدام API الخاص بالوصفات
+        const apiKey = 'd093b9cd78864a0a8ffb3b5f0db0a15c';
+        const apiUrl = 'https://api.spoonacular.com/recipes/findByIngredients';
+
+        // التحقق عند ضغط مفتاح Enter لتنفيذ البحث
+        function checkEnter(event) {
+            if (event.key === 'Enter') {
+                filterRecipes();
+            }
+        }
+
+        // ترجمة المكونات من اللغة العربية إلى الإنجليزية مع معالجة خاصة لكلمة "لحم"
+        async function translateIngredients(ingredients) {
+            const translated = [];
+            for (const ingredient of ingredients) {
+                const trimmedIngredient = ingredient.trim();
+                if (trimmedIngredient === 'لحم') {
+                    translated.push('beef', 'lamb', 'veal'); // إضافة مرادفات شائعة للحم البقري والضأن والعجل
+                } else if (trimmedIngredient === 'دجاج') {
+                    translated.push('chicken');
+                } else {
+                    // للكلمات الأخرى، نستخدم Google Translate API
+                    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q=' + encodeURIComponent(trimmedIngredient);
+                    try {
+                        const response = await fetch(url);
+                        const data = await response.json();
+                        if (data && data[0] && data[0][0] && data[0][0][0]) {
+                            translated.push(data[0][0][0]);
+                        } else {
+                            console.warn(`فشل في ترجمة: ${trimmedIngredient}`);
+                            translated.push(trimmedIngredient); // استخدام الكلمة الأصلية كاحتياطي
+                        }
+                    } catch (error) {
+                        console.error('خطأ في ترجمة Google:', error);
+                        translated.push(trimmedIngredient); // استخدام الكلمة الأصلية كاحتياطي
+                    }
+                }
+            }
+            return translated;
+        }
+
+        // ترجمة النصوص من الإنجليزية إلى العربية باستخدام Google Translate API
+        async function translateToArabic(text) {
+            const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=' + encodeURIComponent(text);
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                return data[0][0][0]; // النص المترجم
+            } catch (error) {
+                console.error('خطأ في ترجمة Google:', error);
+                return text; // إرجاع النص الأصلي كاحتياطي
+            }
+        }
+
+        // تصفية الوصفات بناءً على المكونات المدخلة (يجب أن تحتوي الوصفة على جميع المكونات)
+        async function filterRecipes() {
+            document.getElementById('recipe-list').style.display = "flex";
+
+            const searchQuery = document.getElementById('recipe-search').value; // استعلام البحث المدخل
+            const errorMessage = document.getElementById('error-message');
+            errorMessage.style.display = 'none'; // إخفاء رسالة الخطأ
+
+            // تقسيم المكونات المدخلة وفصلها
+            const userIngredients = searchQuery.split('،').map(item => item.trim()).filter(item => item);
+
+            // التحقق من وجود مكونات مدخلة
+            if (userIngredients.length === 0) {
+                errorMessage.style.display = 'block'; // عرض رسالة الخطأ
+                return;
+            }
+
+            const recipeList = document.getElementById('recipe-list');
+            recipeList.innerHTML = ''; // مسح النتائج السابقة
+
+            try {
+                // ترجمة المكونات إلى الإنجليزية (الآن تُرجع مصفوفة من الكلمات المترجمة لكل مكون)
+                const translatedIngredientsArrays = await translateIngredients(userIngredients);
+                // دمج المصفوفات المترجمة في سلسلة واحدة مفصولة بفاصلة لاستخدامها في API
+                const query = translatedIngredientsArrays.join(',');
+
+                // جلب الوصفات من API مع اشتراط وجود جميع المكونات
+                const response = await fetch(`${apiUrl}?ingredients=${query}&number=5&ranking=1&ignorePantry=true&apiKey=${apiKey}`);
+                const data = await response.json();
+
+                // عرض الوصفات المسترجعة
+                if (data.length > 0) {
+                    for (const recipe of data) {
+                        // فحص المكونات المحظورة
+                        let containsForbiddenIngredient = false;
+                        if (recipe.missedIngredients) {
+                            for (const ingredient of recipe.missedIngredients) {
+                                const name = ingredient.name.toLowerCase();
+                                if (name.includes('pork') || name.includes('lard')) {
+                                    containsForbiddenIngredient = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (recipe.usedIngredients) {
+                            for (const ingredient of recipe.usedIngredients) {
+                                const name = ingredient.name.toLowerCase();
+                                if (name.includes('pork') || name.includes('lard')) {
+                                    containsForbiddenIngredient = true;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (!containsForbiddenIngredient) {
+                            // ترجمة عنوان الوصفة إلى العربية
+                            const translatedTitle = await translateToArabic(recipe.title);
+                            const recipeCard = document.createElement('div');
+                            recipeCard.classList.add('recipe-card');
+                            recipeCard.innerHTML = `
+                                <h3>${translatedTitle}</h3>
+                                <img src="${recipe.image}" alt="${recipe.title}" style="width:100%; height:auto;">
+                                <p>المكونات المتوفرة: ${recipe.usedIngredientCount}</p>
+                                <p>المكونات غير المتوفرة: ${recipe.missedIngredientCount}</p>
+                                   <button class="search-button" onclick="loadRecipe(${recipe.id})">عرض طريقة التحضير</button>
+                            `;
+                            recipeList.appendChild(recipeCard); // إضافة البطاقة إلى القائمة
+                        }
+                    }
+                } else {
+                    recipeList.innerHTML += '<p><h2>لا توجد وصفات تتطلب جميع المكونات المدخلة بالضبط.</h2></p>';
+                }
+            } catch (error) {
+                console.error('حدث خطأ:', error);
+                document.getElementById('recipe-list').innerHTML = `
+                    <div class="recipe-card error">
+                        <h3>❌ خطأ في النظام</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // تحميل صفحة الوصفة
+        function loadRecipe(recipeId) {
+            window.location.href = `recipe.html?id=${recipeId}&apiKey=${apiKey}`;
+        }
+    </script>
+
+  
+
+</body>
+
+</html>

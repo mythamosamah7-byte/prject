@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الوصفة</title>
+    <style>
+        /* إعدادات الصفحة العامة */
+       body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background: linear-gradient(to right, rgba(76, 175, 80, 0.5), rgba(255, 255, 255, 0.5));
+            animation: fadeIn 1s ease-in;
+            direction: rtl; /* اتجاه النص من اليمين لليسار */
+            background-color: #f0f0f0; /* لون خلفية أفتح */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* تنسيق العنوان */
+            header {
+            background-color: rgba(76, 175, 80, 0.9); /* لون خلفية الهيدر */
+            color: white; /* لون النص */
+            padding: 20px; /* المساحة الداخلية */
+            text-align: center; /* محاذاة النص إلى المنتصف */
+            position: relative; /* لجعل العناصر داخل الهيدر قابلة للتنسيق */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+		  nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffeb3b;
+        }
+
+        /* تنسيق قسم الوصفة */
+        .recipe-details {
+            max-width: 800px; /* عرض أقصى */
+            margin: 20px auto; /* توسيط القسم */
+            padding: 20px; /* مساحة داخلية */
+            background-color: rgba(255, 255, 255, 0.95); /* خلفية بيضاء شفافة */
+            border-radius: 12px; /* حواف مستديرة */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); /* ظل */
+        }
+		/* تنسيق الصورة */
+        .recipe-image {
+            width: 100%; /* عرض كامل */
+            height: auto; /* ارتفاع تلقائي */
+            border-radius: 8px; /* حواف مستديرة للصورة */
+            margin-bottom: 15px; /* مساحة تحت الصورة */
+        }
+
+        header:hover {
+            background-color: rgba(76, 175, 80, 1); /* تغيير لون الهيدر عند المرور */
+        }
+
+        /* تنسيق زر تسجيل الخروج في أعلى الزاوية اليمنى */
+        .logout-button {
+            position: absolute;
+            top: 20px; /* موضع من الأعلى */
+            right: 20px; /* موضع من اليمين */
+            padding: 10px 20px; /* المساحة الداخلية للزر */
+            background-color: #f44336; /* لون خلفية الزر */
+            color: white; /* لون النص */
+            text-decoration: none; /* إزالة التسطير */
+            border-radius: 5px; /* زوايا دائرية */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* ظل الزر */
+            transition: background-color 0.3s; /* تأثير الانتقال عند التغيير */
+            cursor: pointer; /* تغيير مؤشر الفأرة */
+        }
+
+        .logout-button:hover {
+            background-color: #e53935; /* لون الزر عند المرور */
+        }
+
+        /* تنسيق تفاصيل الوصفة */
+        .recipe-details {
+            padding: 20px; /* المساحة الداخلية */
+            max-width: 600px; /* عرض محتوى الوصفة */
+            margin: 40px auto; /* محاذاة المحتوى في المنتصف */
+            background-color: rgba(255, 255, 255, 0.9); /* لون خلفية شفاف */
+            border-radius: 12px; /* زوايا دائرية */
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2); /* ظل العنصر */
+            transition: transform 0.2s; /* تأثير تكبير عند المرور */
+            text-align: right; /* محاذاة النص إلى اليمين */
+        }
+
+        .recipe-details:hover {
+            transform: scale(1.02); /* تكبير العنصر قليلاً عند المرور */
+        }
+
+        .recipe-details img {
+            width: 100%; /* عرض الصورة بالكامل */
+            height: auto; /* الحفاظ على نسبة العرض إلى الطول */
+            border-radius: 12px; /* زوايا دائرية للصورة */
+            margin-bottom: 15px; /* مسافة أسفل الصورة */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* ظل الصورة */
+        }
+
+        
+
+        /* تنسيق القائمة المرتبة */
+        ol {
+            padding-right: 20px; /* مسافة داخلية من اليمين */
+            margin-bottom: 20px; /* مسافة خارجية أسفل القائمة */
+            text-align: right; /* محاذاة النص إلى اليمين */
+            list-style-position: inside; /* عرض أرقام القائمة داخل النص */
+        }
+
+        p {
+            line-height: 1.6; /* ارتفاع السطر */
+            margin-bottom: 20px; /* مسافة تحت النص */
+        }
+
+        /* تنسيق زر العودة */
+        .back-button {
+            display: inline-block; /* جعل الزر كعنصر كتلة */
+            padding: 10px 20px; /* المساحة الداخلية للزر */
+            margin-top: 20px; /* مسافة أعلى الزر */
+            background-color: #4CAF50; /* لون خلفية الزر */
+            color: white; /* لون النص */
+            text-decoration: none; /* إزالة التسطير */
+            border-radius: 5px; /* زوايا دائرية */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* ظل الزر */
+            transition: background-color 0.3s; /* تأثير الانتقال */
+        }
+
+        .back-button:hover {
+            background-color: #45a049; /* لون الزر عند المرور */
+        }
+
+        /* تنسيق الفوتر */
+        footer {
+            background-color: #333; /* لون داكن للفوتر */
+            color: #f1f1f1; /* لون النص */
+            text-align: left; /* النص سيكون من اليسار إلى اليمين */
+            direction: ltr; /* تعيين اتجاه النص ليكون من اليسار إلى اليمين */
+            padding: 20px; /* المساحة الداخلية */
+            margin-top: 40px; /* مسافة أعلى الفوتر */
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2); /* ظل الفوتر */
+            font-size: 14px; /* حجم النص */
+        }
+
+        footer p {
+            margin: 0; /* إزالة الهوامش */
+            line-height: 1.8; /* ارتفاع السطر */
+        }
+
+        footer a {
+            color: #4CAF50; /* لون الروابط */
+            text-decoration: none; /* إزالة التسطير */
+            transition: color 0.3s; /* تأثير الانتقال */
+        }
+
+        footer a:hover {
+            color: #45a049; /* لون الروابط عند المرور */
+        }
+
+        /* خلفية متحركة */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transform: translateX(-100%); /* بداية من اليسار */
+            transition: transform 1s ease-in-out;
+        }
+
+        .bg-slide.active {
+            transform: translateX(0); /* الانتقال إلى المركز */
+        }
+
+        .bg-slide.exit {
+            transform: translateX(100%); /* الانتقال إلى اليمين */
+        }
+    </style>
+</head>
+<body>
+
+<!-- خلفية متحركة -->
+<div class="bg-container">
+    <div class="bg-slide" id="bg1"></div>
+    <div class="bg-slide" id="bg2"></div>
+</div>
+
+<header>
+    <h1>تفاصيل الوصفة</h1>
+    <button class="logout-button" onclick="logout()">تسجيل الخروج</button> <!-- زر تسجيل الخروج -->
+</header>
+
+<div class="recipe-details" id="recipe-details">
+    <h2 id="recipe-title"></h2> <!-- عنوان الوصفة -->
+    <img id="recipe-image" alt=""> <!-- صورة الوصفة -->
+    <h3>طريقة الإعداد:</h3>
+    <ol id="recipe-instructions"></ol> <!-- قائمة التعليمات -->
+    <a href="وصفات%20ذكية.html" class="back-button">عودة إلى القائمة</a> <!-- زر العودة -->
+</div>
+
+<footer>
+    <p>© 2024 - Smart Food Site - Maytham Al Hanfoush - Reda Al Mohsen - Abdullah Al Awwad - </p> <!-- نص حقوق الملكية -->
+</footer>
+
+<script>
+    const apiKey = 'd093b9cd78864a0a8ffb3b5f0db0a15c'; // مفتاح API الخاص بالموقع
+    const apiUrl = 'https://api.spoonacular.com/recipes/'; // عنوان API لجلب البيانات
+    const urlParams = new URLSearchParams(window.location.search); // استخراج معلمات URL
+    const recipeId = urlParams.get('id'); // جلب رقم الوصفة من URL
+
+    async function translateTextToArabic(text) {
+        // ترجمة النصوص إلى العربية باستخدام Google Translate API
+        const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=' + encodeURIComponent(text);
+        const response = await fetch(url);
+        const data = await response.json();
+        return data[0][0][0];
+    }
+
+    function fetchRecipeDetails() {
+        // جلب تفاصيل الوصفة باستخدام API
+        fetch(`${apiUrl}${recipeId}/information?apiKey=${apiKey}`)
+            .then(response => response.json())
+            .then(async data => {
+                const translatedTitle = await translateTextToArabic(data.title); // ترجمة العنوان
+                document.getElementById('recipe-title').innerText = translatedTitle; // تعيين العنوان المترجم
+                document.getElementById('recipe-image').src = data.image; // تعيين صورة الوصفة
+                const instructionsElement = document.getElementById('recipe-instructions'); // عنصر التعليمات
+
+                for (let step of data.analyzedInstructions[0].steps) {
+                    const translatedStep = await translateTextToArabic(step.step); // ترجمة خطوة الإعداد
+                    const listItem = document.createElement('li'); // إنشاء عنصر قائمة
+                    listItem.innerText = translatedStep; // تعيين النص المترجم في القائمة
+                    instructionsElement.appendChild(listItem); // إضافة العنصر إلى القائمة
+                }
+            })
+            .catch(error => console.error(error)); // عرض الأخطاء في حالة حدوثها
+    }
+
+    function logout() {
+        // عملية تسجيل الخروج
+        window.location.href = "login.html";
+    }
+
+    // خلفية متحركة
+    const bgImages = [
+        'm.jpg',
+        'm1.jpg',
+        'm2.jpg',
+        'm3.jpg',
+        'm4.jpg' // الصورة الخامسة
+    ];
+
+    let currentBgIndex = 0;
+    const bg1 = document.getElementById('bg1');
+    const bg2 = document.getElementById('bg2');
+
+    function changeBackground() {
+        const currentBg = currentBgIndex % 2 === 0 ? bg1 : bg2;
+        const nextBg = currentBgIndex % 2 === 0 ? bg2 : bg1;
+
+        nextBg.style.backgroundImage = `url(${bgImages[currentBgIndex]})`;
+        nextBg.classList.add('active');
+        currentBg.classList.add('exit');
+
+        setTimeout(() => {
+            currentBg.classList.remove('active', 'exit');
+            currentBg.style.backgroundImage = '';
+            currentBgIndex = (currentBgIndex + 1) % bgImages.length;
+        }, 1000); // وقت الانتقال (1 ثانية)
+    }
+
+    // تحميل الصور مسبقًا
+    function preloadImages() {
+        bgImages.forEach(img => {
+            new Image().src = img;
+        });
+    }
+
+    // بدء الدورة
+    setInterval(changeBackground, 10000); // تغيير الخلفية كل 10 ثوانٍ
+
+    fetchRecipeDetails(); // استدعاء دالة جلب البيانات عند فتح الصفحة
+    preloadImages(); // تحميل الصور مسبقًا
+    changeBackground(); // بدء تغيير الخلفية
+</script>
+</body>
+</html>

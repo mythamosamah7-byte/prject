@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar"  dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - الطعام الذكي</title>
+    <style>
+        /* إعدادات الجسم */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* خلفية متحركة */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transform: translateX(-100%);
+            transition: transform 1s ease-in-out;
+        }
+
+        .bg-slide.active {
+            transform: translateX(0);
+        }
+
+        .bg-slide.exit {
+            transform: translateX(100%);
+        }
+
+        /* إعدادات الحاوية */
+        .container {
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            animation: bounceIn 0.8s ease;
+        }
+
+        /* تأثير حركة الارتداد */
+        @keyframes bounceIn {
+            0% { transform: translateY(-50px); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* تنسيق العنوان */
+        h2 {
+            margin-bottom: 20px;
+            color: #4CAF50;
+            font-size: 26px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* تنسيقات حقول الإدخال */
+        input[type="text"], input[type="password"], input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-size: 16px;
+        }
+
+        /* تأثير التركيز في الحقول */
+        input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.7);
+        }
+
+        /* تنسيقات الزر */
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* تنسيق رسالة الخطأ */
+        #error-message {
+            color: red;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* تنسيقات تسجيل الدخول باستخدام الشبكات الاجتماعية */
+        .social-login {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .social-button {
+            flex: 1;
+            margin: 0 5px;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            transition: background-color 0.3s, transform 0.3s;
+            font-weight: bold;
+        }
+
+        /* ألوان أزرار الشبكات الاجتماعية */
+        .social-button.google {
+            background-color: #db4437;
+            color: white;
+        }
+
+        .social-button.safari {
+            background-color: #0078d4;
+            color: white;
+        }
+
+        /* تأثير تمرير الماوس على الأزرار الاجتماعية */
+        .social-button:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+            transform: scale(1.05);
+        }
+
+        /* تنسيقات التذييل */
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+        }
+        
+        /* تعديلات إضافية لتحسين التباين وإمكانية الوصول */
+        body {
+            background-color: #f0f0f0; /* لون خلفية أفتح */
+            color: #222; /* لون نص أغمق */
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.98); /* خلفية بيضاء أقل شفافية */
+        }
+        
+        input[type="text"], input[type="password"], input[type="email"] {
+            border: 1px solid #aaa; /* حدود أغمق للحقول */
+        }
+        
+        input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus {
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.9); /* ظل أوضح عند التركيز */
+        }
+        
+        button {
+            background-color: #388e3c; /* لون أخضر أغمق للزر */
+        }
+        
+        button:hover {
+            background-color: #2e7d32; /* لون أخضر أغمق عند التحويم */
+        }
+        
+        .social-button {
+            border: 1px solid #888; /* حدود أغمق لأزرار التواصل الاجتماعي */
+        }
+        
+        .social-button:hover {
+            background-color: rgba(0, 0, 0, 0.2); /* خلفية أغمق عند التحويم */
+        }
+        
+        .footer {
+            color: #555; /* لون نص أغمق للفوتر */
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+        <div class="bg-slide" id="bg1"></div>
+        <div class="bg-slide" id="bg2"></div>
+    </div>
+
+    <div class="container">
+        <h2>تسجيل الدخول</h2>
+        <form id="login-form">
+            <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+            <input type="password" id="password" placeholder="كلمة المرور" required>
+            <button type="submit">تسجيل الدخول</button>
+            <p class="footer">
+                <a href="#">نسيت كلمة المرور؟</a> | <a href="إنشاء حساب.html">إنشاء حساب</a>
+            </p>
+        </form>
+        <div id="error-message"></div>
+
+        <div class="social-login">
+            <button class="social-button google" onclick="loginWithGoogle()">Google</button>
+            <button class="social-button safari" onclick="loginWithSafari()">Safari</button>
+        </div>
+    </div>
+
+    <script>
+        // دالة لإظهار رسالة الخطأ
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        // دالة لتسجيل الدخول باستخدام Google
+        function loginWithGoogle() {
+            // منطق تسجيل الدخول عبر Google
+            localStorage.setItem("isLoggedIn", "true"); // محاكاة تسجيل الدخول
+            window.location.href = "الرئيسية.html"; // الانتقال إلى الصفحة الرئيسية
+        }
+
+        // دالة لتسجيل الدخول باستخدام Safari
+        function loginWithSafari() {
+            // منطق تسجيل الدخول عبر Safari
+            localStorage.setItem("isLoggedIn", "true"); // محاكاة تسجيل الدخول
+            window.location.href = "الرئيسية.html"; // الانتقال إلى الصفحة الرئيسية
+        }
+
+        // خلفية متحركة
+        const bgImages = [
+            'm.jpg',
+            'm1.jpg',
+            'm2.jpg',
+            'm3.jpg',
+            'm4.jpg'
+        ];
+
+        let currentBgIndex = 0;
+        const bg1 = document.getElementById('bg1');
+        const bg2 = document.getElementById('bg2');
+
+        function changeBackground() {
+            const currentBg = currentBgIndex % 2 === 0 ? bg1 : bg2;
+            const nextBg = currentBgIndex % 2 === 0 ? bg2 : bg1;
+
+            nextBg.style.backgroundImage = `url(${bgImages[currentBgIndex]})`;
+            nextBg.classList.add('active');
+            currentBg.classList.add('exit');
+
+            setTimeout(() => {
+                currentBg.classList.remove('active', 'exit');
+                currentBg.style.backgroundImage = '';
+                currentBgIndex = (currentBgIndex + 1) % bgImages.length;
+            }, 1000);
+        }
+
+        // تحميل الصور مسبقًا
+        function preloadImages() {
+            bgImages.forEach(img => {
+                new Image().src = img;
+            });
+        }
+
+        preloadImages();
+        changeBackground();
+        setInterval(changeBackground, 5000);
+
+        // التعامل مع تقديم النموذج (لأغراض العرض فقط)
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // منع الإرسال الفعلي
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // **هنا يجب إضافة منطق التحقق من صحة بيانات المستخدم من جهة الخادم**
+            // **وتشفير كلمة المرور قبل إرسالها إلى الخادم**
+
+            if (email === 'test@example.com' && password === 'password123') {
+                // محاكاة نجاح تسجيل الدخول
+                localStorage.setItem("isLoggedIn", "true");
+                window.location.href = "الرئيسية.html";
+            } else {
+                showError('البريد الإلكتروني أو كلمة المرور غير صحيحة.');
+            }
+        });
+    </script>
+</body>
+</html>

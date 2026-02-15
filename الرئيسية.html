@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar"  dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الطعام الذكي</title>
+    <meta name="description" content="وصفات طعام ذكية ومبتكرة لتجربة طهي فريدة.">  <meta name="keywords" content="وصفات، طعام، طبخ، صحي، ذكي"> <style>
+        /* إعدادات تنسيق النصوص والخلفية العامة للموقع */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f4f4f9;
+            animation: fadeIn 1s ease;
+        }
+
+        /* تأثير الانتقال التدريجي */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* تنسيق رأس الصفحة */
+        header {
+            background-color: rgba(76, 175, 80, 0.8); /* لون أخضر شفاف */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* ظل خفيف */
+        }
+
+        /* إعدادات الروابط داخل شريط التنقل */
+        nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s; /* تأثير الانتقال عند تمرير الفأرة */
+        }
+        
+        nav a:hover {
+            color: #ffeb3b; /* تغيير لون الرابط عند التمرير */
+        }
+
+        /* إعدادات القسم الرئيسي */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 60vh;
+            background: rgba(0, 0, 0, 0.5); /* طبقة شفافة فوق الخلفية */
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7); /* ظل النص */
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        /* إعدادات الحاوية الرئيسية */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* إعدادات الكارت (البطاقات) */
+        .card {
+            background: rgba(255, 255, 255, 0.8); /* خلفية بيضاء شفافة */
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2); /* ظل البطاقات */
+            overflow: hidden;
+            margin: 20px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s; /* تأثير الحركة عند التمرير */
+            width: 300px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%; /* صورة البطاقات */
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card:hover {
+            transform: translateY(-5px); /* ارتفاع البطاقة قليلاً */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* إعدادات التذييل */
+        footer {
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            border: 2px solid black;
+            position: relative;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* زر العودة لأعلى */
+        #topBtn {
+            display: none; /* إخفاء الزر افتراضيًا */
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        #topBtn:hover {
+            background-color: #45a049;
+        }
+
+          /* زر تسجيل الدخول والخروج */
+        #loginBtn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background-color: #4CAF50; /* اللون الأخضر */
+            color: white;
+            border: 2px solid black; /* حدود سوداء */
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        #loginBtn.logout {
+            background-color: red; /* اللون الأحمر عند تسجيل الخروج */
+        }
+
+        #loginBtn:hover {
+            background-color: #45a049; /* اللون الأخضر عند التمرير */
+        }
+
+        #loginBtn.logout {
+            background-color: red; /* اللون الأحمر عند تسجيل الخروج */
+        }
+
+        #loginBtn:hover {
+            background-color: #45a049; /* اللون الأخضر عند التمرير */
+        }
+
+        /* خلفية متحركة */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transform: translateX(-100%); /* بداية من اليسار */
+            transition: transform 1s ease-in-out;
+        }
+
+        .bg-slide.active {
+            transform: translateX(0); /* الانتقال إلى المركز */
+        }
+
+        .bg-slide.exit {
+            transform: translateX(100%); /* الانتقال إلى اليمين */
+        }
+
+        /* تحميل الصور مسبقًا */
+        .preload {
+            display: none;
+        }
+
+        /* تعديلات إضافية لتحسين التباين وإمكانية الوصول */
+        body {
+            background-color: #f0f0f0; /* لون خلفية أفتح */
+            color: #222; /* لون نص أغمق */
+        }
+
+        header {
+            background-color: rgba(76, 175, 80, 0.9); /* لون أخضر أغمق */
+        }
+
+        a {
+            color: #0056b3; /* لون رابط أزرق أغمق */
+        }
+
+        a:hover {
+            color: #003380; /* لون رابط أزرق أغمق عند التحويم */
+        }
+        
+        /* تعديل لون الخلفية للنص لتوفير تباين أفضل */
+        .hero {
+            background: rgba(0, 0, 0, 0.7); /* خلفية أغمق للنص */
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.9); /* خلفية بيضاء أقل شفافية */
+        }
+        
+        footer {
+            background-color: rgba(51, 51, 51, 0.9); /* خلفية أغمق للفوتر */
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="preload">
+        <img src="m.jpg" alt="Background 1">
+        <img src="m1.jpg" alt="Background 2">
+        <img src="m2.jpg" alt="Background 3">
+        <img src="m3.jpg" alt="Background 4">
+        <img src="m4.jpg" alt="Background 5">
+    </div>
+
+    <div class="bg-container">
+        <div class="bg-slide" id="bg1"></div>
+        <div class="bg-slide" id="bg2"></div>
+    </div>
+
+    <header>
+        <nav>
+            <a href="الرئيسية.html">الرئيسية</a>
+            <a href="وصفات ذكية.html">وصفات ذكية</a>
+        </nav>
+        <button id="loginBtn" onclick="toggleLogin()">تسجيل الدخول</button>  </header>
+
+    <main>
+        <section class="hero">
+            <h1>أهلاً بك في عالم الطعام الذكي</h1>
+            <p>اكتشف وصفات مبتكرة ولذيذة باستخدام الذكاء الاصطناعي</p>
+        </section>
+
+        <section class="container">
+            <article class="card">
+                <img src="m.jpg" alt="وصفة 1" loading="lazy"> <h2>وصفة مميزة 1</h2>
+                <p>وصف مختصر للوصفة ومكوناتها الرئيسية.</p>
+            </article>
+            <article class="card">
+                <img src="m1.jpg" alt="وصفة 2" loading="lazy"> <h2>وصفة مميزة 2</h2>
+                <p>وصف مختصر للوصفة ومكوناتها الرئيسية.</p>
+            </article>
+            <article class="card">
+                <img src="m2.jpg" alt="وصفة 3" loading="lazy"> <h2>وصفة مميزة 3</h2>
+                <p>وصف مختصر للوصفة ومكوناتها الرئيسية.</p>
+            </article>
+            <article class="card">
+                <img src="m3.jpg" alt="وصفة 4" loading="lazy"> <h2>وصفة مميزة 4</h2>
+                <p>وصف مختصر للوصفة ومكوناتها الرئيسية.</p>
+            </article>
+            <article class="card">
+                <img src="m4.jpg" alt="وصفة 5" loading="lazy"> <h2>وصفة مميزة 5</h2>
+                <p>وصف مختصر للوصفة ومكوناتها الرئيسية.</p>
+            </article>
+        </section>
+
+        <button id="topBtn" onclick="scrollToTop()">↑</button>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 الطعام الذكي. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+       // التحقق من حالة تسجيل الدخول عند تحميل الصفحة
+    window.onload = function() {
+        updateLoginButton();
+        preloadImages();
+        changeBackground(); // بدء تغيير الخلفية
+    };
+
+    let isLoggedIn = localStorage.getItem("isLoggedIn") === "true"; // جلب حالة تسجيل الدخول من localStorage
+
+    // تحديث زر تسجيل الدخول
+    function updateLoginButton() {
+        const loginButton = document.getElementById("loginBtn");
+        loginButton.innerText = isLoggedIn ? "تسجيل خروج" : "تسجيل دخول";
+
+        // تغيير لون الزر حسب حالة تسجيل الدخول
+        if (isLoggedIn) {
+            loginButton.classList.add("logout"); // إضافة فئة "logout" عند تسجيل الخروج
+        } else {
+            loginButton.classList.remove("logout"); // إزالة الفئة عند تسجيل الدخول
+        }
+    }
+
+    // تبديل حالة تسجيل الدخول
+    function toggleLogin() {
+        if (isLoggedIn) {
+            // تسجيل الخروج
+            localStorage.setItem("isLoggedIn", "false");
+        } else {
+            // الانتقال إلى صفحة تسجيل الدخول
+            window.location.href = "loginBtn.html"; // رابط صفحة تسجيل الدخول
+        }
+        isLoggedIn = !isLoggedIn; // تحديث حالة تسجيل الدخول
+        updateLoginButton();
+    }
+
+        // إظهار/إخفاء زر العودة لأعلى
+        window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+            var topButton = document.getElementById("topBtn");
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                topButton.style.display = "block";
+            } else {
+                topButton.style.display = "none";
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // خلفية متحركة
+        const bgImages = [
+            'm.jpg',
+            'm1.jpg',
+            'm2.jpg',
+            'm3.jpg',
+            'm4.jpg'
+        ];
+
+        let currentBgIndex = 0;
+        const bg1 = document.getElementById('bg1');
+        const bg2 = document.getElementById('bg2');
+
+        function changeBackground() {
+            const currentBg = currentBgIndex % 2 === 0 ? bg1 : bg2;
+            const nextBg = currentBgIndex % 2 === 0 ? bg2 : bg1;
+
+            nextBg.style.backgroundImage = `url(${bgImages[currentBgIndex]})`;
+            nextBg.classList.add('active');
+            currentBg.classList.add('exit');
+
+            setTimeout(() => {
+                currentBg.classList.remove('active', 'exit');
+                currentBg.style.backgroundImage = '';
+                currentBgIndex = (currentBgIndex + 1) % bgImages.length;
+            }, 1000);
+        }
+
+        // تحميل الصور مسبقًا
+        function preloadImages() {
+            bgImages.forEach(img => {
+                new Image().src = img;
+            });
+        }
+
+        preloadImages();
+        changeBackground();
+        setInterval(changeBackground, 5000);
+    </script>
+</body>
+</html>
